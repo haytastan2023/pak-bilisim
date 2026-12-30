@@ -1,0 +1,299 @@
+  :root {
+      --primary: #2563eb;
+      --secondary: #10b981;
+      --dark: #1f2937;
+      --gray: #6b7280;
+      --card-bg: #ffffff;
+  }
+
+  body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #004A8D;
+      min-height: 100vh;
+      padding: 20px;
+  }
+
+  header {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+  }
+
+  header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+
+  header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+  }
+
+  main {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+  }
+
+  .category {
+      display: flex;
+      justify-content: center;
+  }
+
+  .category > a {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+  }
+
+  .card {
+      background: var(--card-bg);
+      width: 100%;
+      border-radius: 15px;
+      padding: 30px;
+      text-decoration: none;
+      color: var(--dark);
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      flex-direction: column;
+  }
+
+  .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+
+  .card i {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      text-align: center;
+  }
+
+  .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      text-align: center;
+      color: var(--dark);
+  }
+
+  .card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.6;
+      text-align: center;
+  }
+
+  footer {
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+  }
+
+
+  /* Coming soon label on project cards */
+  .card-action {
+      margin-top: auto;
+      padding-top: 16px;
+      text-align: center;
+  }
+
+  .card .coming-soon {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #4b5563;
+      font-size: 0.85rem;
+      font-weight: 600;
+  }
+
+  /* Contact card */
+  .contact {
+      grid-column: 1 / -1;
+  }
+
+  .contact-card {
+      max-width: 320px;
+      margin: 0 auto;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+  }
+
+  .contact-card:hover {
+      transform: translateY(-4px);
+  }
+
+  .page-logo-link {
+      display: inline-block;
+      text-decoration: none;
+  }
+
+  .page-logo {
+      display: block;
+      width: 84px;
+      height: 84px;
+      object-fit: contain;
+  }
+
+  .site-url {
+      display: block;
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: underline;
+      overflow-wrap: anywhere;
+      text-align: center;
+  }
+
+  .site-url:hover {
+      color: var(--secondary);
+  }
+
+  .site-footer .footer-links {
+      margin-bottom: 10px;
+  }
+
+  .site-footer .footer-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 6px;
+      font-weight: 600;
+  }
+
+  .site-footer .footer-links a:hover,
+  .site-footer .footer-links a[aria-current="page"] {
+      text-decoration: underline;
+  }
+
+  /* Contact form */
+  .form-section {
+      grid-column: 1 / -1;
+  }
+
+  .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+  }
+
+  .contact-form h3 {
+      text-align: left;
+  }
+
+  .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+  }
+
+  .contact-form label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark);
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--dark);
+      background: #fff;
+  }
+
+  .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+  }
+
+  .contact-form input:focus-visible,
+  .contact-form textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
+  }
+
+  .form-submit {
+      align-self: flex-start;
+      padding: 10px 24px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+  }
+
+  .form-submit:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+      main {
+          grid-template-columns: 1fr;
+      }
+
+      header h1 {
+          font-size: 2rem;
+      }
+
+      .card {
+          padding: 20px;
+      }
+
+      .card i {
+          font-size: 3rem;
+      }
+
+      .card h3 {
+          font-size: 1.1rem;
+      }
+  }
+
+  @media (max-width: 480px) {
+      body {
+          padding: 10px;
+      }
+
+      header h1 {
+          font-size: 1.5rem;
+      }
+
+      .card {
+          padding: 15px;
+      }
+
+      .card i {
+          font-size: 2.5rem;
+          margin-bottom: 15px;
+      }
+  }

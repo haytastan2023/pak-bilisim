@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+  <html lang="tr">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>PostgreSQL Veritabanı Sistemi - Kapsamlı Rehber</title>
+      <meta name="description" content="PostgreSQL: güçlü ve açık kaynak ilişkisel veritabanı yönetim sistemi. Kurulum, özellikler ve PostGIS hakkında Türkçe rehber.">
+      <link rel="canonical" href="https://pakbilisim.com.tr/sistemler/sistemler/dbms/postgresql.html">
+      <meta property="og:title" content="PostgreSQL Veritabanı Sistemi - Kapsamlı Rehber">
+      <meta property="og:description" content="PostgreSQL: güçlü ve açık kaynak ilişkisel veritabanı yönetim sistemi. Kurulum, özellikler ve PostGIS hakkında Türkçe rehber.">
+      <meta property="og:url" content="https://pakbilisim.com.tr/sistemler/sistemler/dbms/postgresql.html">
+      <meta property="og:image" content="https://pakbilisim.com.tr/assets/img/AKCB.png">
+      <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../../../assets/css/sistemler.css?v=13">
+  <link rel="stylesheet" href="../../../assets/css/menu.css?v=13">
+  <link rel="icon" type="image/png" href="../../../assets/img/pak-logo-small.png">
+</head>
+  <body class="sys-dbms-postgresql">
+<a href="#main-content" class="skip-link" data-i18n="nav.skip">İçeriğe Geç</a>
+<nav class="main-nav" aria-label="Ana menü">
+    <div class="container">
+        <a class="nav-brand" href="../../../index.html"><img class="nav-logo" src="../../../assets/img/pak-logo-small.png" alt="PAK-Bilişim logosu">Profesyonel Açık Kaynak (PAK) - <span>Bilişim</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../../../index.html" data-i18n="nav.home">Ana Sayfa</a></li>
+            <li><a href="../../../sistemler/sistemler.html" aria-current="page" data-i18n="nav.systems">Sistemler</a></li>
+            <li><a href="../../../veriler/veriler.html" data-i18n="nav.data">Veriler</a></li>
+            <li><a href="../../../materyaller/materyaller.html" data-i18n="nav.materials">Materyaller</a></li>
+            <li><a href="../../../projeler/projeler.html" data-i18n="nav.projects">Projeler</a></li>
+            <li><a href="../../../iletisim/iletisim.html" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+        <div class="lang-toggle"><button type="button" id="langToggle" aria-label="Language"><span data-lang="tr">TR</span><span class="lang-sep">|</span><span data-lang="en">EN</span></button></div>
+    </div>
+</nav>
+<div class="page-container" id="main-content">
+          <div class="page-header">
+              <div class="logo">PG</div>
+              <h1 data-i18n="pg.title">PostgreSQL Veritabanı Sistemi</h1>
+              <p data-i18n="pg.subtitle">Modern, Esnek ve Güçlü Açık Kaynaklı İlişkisel Veritabanı</p>
+              <span class="badge" data-i18n="pg.badge">v17+</span>
+          </div>
+          <div class="section">
+              <h2 class="section-title" data-i18n="pg.what">PostgreSQL Nedir?</h2>
+              <p data-i18n="pg.what.p"><strong>PostgreSQL</strong> ("Postgres"), ileri düzey özelliklere sahip, çok katmanlı mimariye sahip, açık kaynaklı, ilişkisel bir veritabanı yönetim sistemi (DBMS) olarak geliştirilmiş ve ücretsiz olarak kullanılmaktadır.</p>
+          </div>
+          <div class="section">
+              <h2 class="section-title" data-i18n="pg.features">Temel Özellikler</h2>
+              <div class="grid">
+                  <div class="card">
+                      <div class="card-icon">ACID</div>
+                      <h3 data-i18n="pg.f1">Güçlü ACID Uyumluluğu</h3>
+                      <ul>
+                          <li data-i18n="pg.f1a">Atomicity (Atomiklik)</li>
+                          <li data-i18n="pg.f1b">Consistency (Tutarlılık)</li>
+                          <li data-i18n="pg.f1c">Isolation (İzolasyon)</li>
+                          <li data-i18n="pg.f1d">Durability (Kalıcılık)</li>
+                      </ul>
+                  </div>
+                  <div class="card">
+                      <div class="card-icon">SQL</div>
+                      <h3 data-i18n="pg.f2">İleri SQL Desteği</h3>
+                      <ul>
+                          <li data-i18n="pg.f2a">SQL standartlarına %99 uyumlu</li>
+                          <li data-i18n="pg.f2b">Sub-queries ve CTE'ler</li>
+                          <li data-i18n="pg.f2c">Index tipleri (B-tree, Hash, GiST)</li>
+                          <li data-i18n="pg.f2d">Window fonksiyonları</li>
+                      </ul>
+                  </div>
+                  <div class="card">
+                      <div class="card-icon">JSON</div>
+                      <h3 data-i18n="pg.f3">JSON Destek</h3>
+                      <ul>
+                          <li data-i18n="pg.f3a">JSON ve JSONB veri tipleri</li>
+                          <li data-i18n="pg.f3b">Belge içinde saklama</li>
+                          <li data-i18n="pg.f3c">Fonksiyonel indeksleme</li>
+                          <li data-i18n="pg.f3d">Hibrit veritabanı</li>
+                      </ul>
+                  </div>
+                  <div class="card">
+                      <div class="card-icon">GIS</div>
+                      <h3 data-i18n="pg.f4">Coğrafi Bilgi Sistemi</h3>
+                      <ul>
+                          <li data-i18n="pg.f4a">PostGIS eklentisi</li>
+                          <li data-i18n="pg.f4b">WKT/WKB formatları</li>
+                          <li data-i18n="pg.f4c">Harita entegrasyonu</li>
+                          <li data-i18n="pg.f4d">Geometrik hesaplamalar</li>
+                      </ul>
+                  </div>
+              </div>
+          </div>
+          <div class="section">
+              <h2 class="section-title" data-i18n="pg.install">Kurulum Bilgileri</h2>
+              <div class="grid">
+                  <div class="card">
+                      <h3 data-i18n="pg.linux">Linux (Debian/Ubuntu)</h3>
+                      <div class="code-block">sudo apt update<br>sudo apt install postgresql postgresql-contrib<br>sudo systemctl start postgresql</div>
+                  </div>
+                  <div class="card">
+                      <h3 data-i18n="pg.windows">Windows</h3>
+                      <p data-i18n="pg.win.p">Windows'ta resmi installer veya MSI dosyasından kurulum yapılabilir.</p>
+                      <div class="code-block">https://www.postgresql.org/download/windows/</div>
+                  </div>
+                  <div class="card">
+                      <h3 data-i18n="pg.macos">macOS</h3>
+                      <div class="code-block">brew install postgresql<br>brew services start postgresql</div>
+                  </div>
+                  <div class="card">
+                      <h3 data-i18n="pg.docker">Docker ile</h3>
+                      <div class="code-block">docker run -d \<br>&nbsp;&nbsp;--name pg-postgres \<br>&nbsp;&nbsp;-p 5432:5432 \<br>&nbsp;&nbsp;-e POSTGRES_PASSWORD=ornek_sifre \<br>&nbsp;&nbsp;-e POSTGRES_DB=testdb \<br>&nbsp;&nbsp;-v pg-data:/var/lib/postgresql/data \<br>&nbsp;&nbsp;postgres:17</div>
+                  </div>
+              </div>
+          </div>
+      </div>
+      <footer><p>&copy; <span class="footer-year">2026</span> <span data-i18n="footer.rights">PAK-Bilişim - Tüm hakları saklıdır.</span></p></footer>    <script src="../../../assets/js/nav.js?v=13"></script>
+    <script src="../../../assets/js/i18n.js?v=13"></script>
+</body>
+  </html>

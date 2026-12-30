@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+  <html lang="tr">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Redis Veritabanı - Kapsamlı Rehber</title>
+      <meta name="description" content="Redis: yüksek performanslı bellek içi (in-memory) açık kaynak veritabanı ve önbellek çözümü. Kurulum ve kullanım hakkında Türkçe rehber.">
+      <link rel="canonical" href="https://pakbilisim.com.tr/sistemler/sistemler/dbms/redis.html">
+      <meta property="og:title" content="Redis Veritabanı - Kapsamlı Rehber">
+      <meta property="og:description" content="Redis: yüksek performanslı bellek içi (in-memory) açık kaynak veritabanı ve önbellek çözümü. Kurulum ve kullanım hakkında Türkçe rehber.">
+      <meta property="og:url" content="https://pakbilisim.com.tr/sistemler/sistemler/dbms/redis.html">
+      <meta property="og:image" content="https://pakbilisim.com.tr/assets/img/AKCB.png">
+      <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../../../assets/css/sistemler.css?v=13">
+  <link rel="stylesheet" href="../../../assets/css/menu.css?v=13">
+  <link rel="icon" type="image/png" href="../../../assets/img/pak-logo-small.png">
+</head>
+  <body class="sys-dbms-redis">
+<a href="#main-content" class="skip-link" data-i18n="nav.skip">İçeriğe Geç</a>
+<nav class="main-nav" aria-label="Ana menü">
+    <div class="container">
+        <a class="nav-brand" href="../../../index.html"><img class="nav-logo" src="../../../assets/img/pak-logo-small.png" alt="PAK-Bilişim logosu">Profesyonel Açık Kaynak (PAK) - <span>Bilişim</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../../../index.html" data-i18n="nav.home">Ana Sayfa</a></li>
+            <li><a href="../../../sistemler/sistemler.html" aria-current="page" data-i18n="nav.systems">Sistemler</a></li>
+            <li><a href="../../../veriler/veriler.html" data-i18n="nav.data">Veriler</a></li>
+            <li><a href="../../../materyaller/materyaller.html" data-i18n="nav.materials">Materyaller</a></li>
+            <li><a href="../../../projeler/projeler.html" data-i18n="nav.projects">Projeler</a></li>
+            <li><a href="../../../iletisim/iletisim.html" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+        <div class="lang-toggle"><button type="button" id="langToggle" aria-label="Language"><span data-lang="tr">TR</span><span class="lang-sep">|</span><span data-lang="en">EN</span></button></div>
+    </div>
+</nav>
+
+      <div class="container">
+          <header>
+              <h1 data-i18n="redis.title">Redis Veritabanı</h1>
+              <p data-i18n="redis.subtitle">Modern, Yüksek Performanslı In-Memory Veritabanı Çözümü</p>
+          </header>
+
+          <nav class="redis-nav" aria-label="Redis içindekiler">
+              <a href="#nedir" data-i18n="redis.nav.what">Nedir?</a>
+              <a href="#ozellikler" data-i18n="redis.nav.feat">Özellikler</a>
+              <a href="#kullanim-alanlari" data-i18n="redis.nav.use">Kullanım Alanları</a>
+              <a href="#mimari" data-i18n="redis.nav.arch">Mimari Yapı</a>
+              <a href="#komutlar" data-i18n="redis.nav.cmd">Komutlar</a>
+          </nav>
+
+          <main id="main-content">
+              <section id="nedir" class="section">
+                  <h2 data-i18n="redis.what">Redis Nedir?</h2>
+                  <p data-i18n="redis.nedir.p">Redis (Remote Dictionary Server), yüksek performanslı bellek içi (in-memory) veritabanı, mesaj kuyruğu ve
+  veri yapısı sunucusudur. 2009 yılında Salvatore Sanfilippo tarafından geliştirilmiş olup, verilerin bellekte saklanması
+  prensibiyle bilinir.</p>
+                  <br>
+                  <div class="grid grid-2">
+                      <div class="card">
+                          <h3 data-i18n="redis.feat">Temel Özellikler</h3>
+                          <ul class="feature-list">
+                              <li data-i18n="redis.feat.li1">Veriler bellekte tutulur (RAM)</li>
+                              <li data-i18n="redis.feat.li2">Zengin veri yapıları</li>
+                              <li data-i18n="redis.feat.li3">Senkronize replikasyon</li>
+                              <li data-i18n="redis.feat.li4">Asenkron kalıcılık (persistence)</li>
+                          </ul>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.adv">Avantajları</h3>
+                          <ul class="feature-list">
+                              <li data-i18n="redis.adv.li1">Yüksek performans (mikrosaniye düzeyinde gecikme)</li>
+                              <li data-i18n="redis.adv.li2">Çoklu veri yapısı desteği</li>
+                              <li data-i18n="redis.adv.li3">Sıcak veri önbelleği</li>
+                              <li data-i18n="redis.adv.li4">Kalıcılık (persistence) desteği</li>
+                          </ul>
+                      </div>
+                  </div>
+              </section>
+
+              <section id="ozellikler" class="section">
+                  <h2 data-i18n="redis.features">Temel Özellikleri</h2>
+                  <div class="grid grid-3">
+                      <div class="card">
+                          <h3 data-i18n="redis.f.ds">• Veri Yapıları</h3>
+                          <p data-i18n="redis.f.ds.p">String, List, Hash, Set, Sorted Set, Bitmap, HyperLogLog gibi çeşitli veri yapıları destekler.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.f.persist">• Kalıcılık (Persistence)</h3>
+                          <p data-i18n="redis.f.persist.p">AOF (Append-Only File) ve RDB (snapshot) ile veri kalıcılığı sağlar.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.f.repl">• Replication</h3>
+                          <p data-i18n="redis.f.repl.p">Master-slave mimarisi ile yüksek kullanılabilirlik ve veri yedekleme.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.f.pubsub">• Pub/Sub</h3>
+                          <p data-i18n="redis.f.pubsub.p">Yayınlama/abonelik modeli ile mesaj gönderimi ve alımı.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.f.tx">• Transactions</h3>
+                          <p data-i18n="redis.f.tx.p">MULTI/EXEC ile transaction desteği ve atomik işlemler.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.f.cluster">• Clustering</h3>
+                          <p data-i18n="redis.f.cluster.p">Sharding ve cluster yönetimi ile ölçeklenebilir yapı.</p>
+                      </div>
+                  </div>
+              </section>
+
+              <section id="kullanim-alanlari" class="section">
+                  <h2 data-i18n="redis.use">Kullanım Alanları</h2>
+                  <div class="grid grid-2">
+                      <div class="card">
+                          <h3 data-i18n="redis.u.cache">Caching</h3>
+                          <p data-i18n="redis.u.cache.p">Web uygulamalarında ve API'lerde verileri cache olarak tutarak response süresini azaltır. Özellikle
+  sık erişilen ve değişmeyen veriler için idealdir.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.u.session">Session Management</h3>
+                          <p data-i18n="redis.u.session.p">Web uygulamalarında kullanıcı oturumlarını (session) yönetmede kullanılır. Özellikle yüksek trafikli
+  uygulamalarda tercih edilir.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.u.rt">Real-time Analytics</h3>
+                          <p data-i18n="redis.u.rt.p">Gerçek zamanlı analizler, skor tablosu, canlı veri işleme gibi senaryolarda kullanılabilir.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.u.mq">Message Queue</h3>
+                          <p data-i18n="redis.u.mq.p">Sistemler arası mesajlaşma ve iş sıralaması için kullanılabilir. List, set gibi veri yapıları bu
+  amaca hizmet eder.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.u.lb">Leaderboards</h3>
+                          <p data-i18n="redis.u.lb.p">Sorted Set kullanarak sıralama tablosu yapısı oluşturulabilir. Oyunlarda ve yarışmalarda liderlik
+  tablosu için kullanılır.</p>
+                      </div>
+                      <div class="card">
+                          <h3 data-i18n="redis.u.rl">Rate Limiting</h3>
+                          <p data-i18n="redis.u.rl.p">Token bucket (jeton kovası) algoritması kullanarak API'lerde hız sınırı (rate limiting) kontrolü yapılabilir.</p>
+                      </div>
+                  </div>
+              </section>
+
+              <section id="mimari" class="section">
+                  <h2 data-i18n="redis.arch">Mimari Yapısı</h2>
+                  <div class="architecture-diagram">
+                      <h3 data-i18n="redis.arch.cluster">Redis Cluster Mimarisi</h3>
+                      <p style="color: #666; margin-bottom: 20px;" data-i18n="redis.arch.cluster.p">Cluster modu Redis'in en önemli özelliklerinden biridir.
+  Cluster modu, Redis'in yatay ölçeklenebilirlik özelliklerini destekler.</p>
+
+                      <div class="node-grid">
+                          <div class="node">Master 1</div>
+                          <div class="node">Master 2</div>
+                          <div class="node">Master 3</div>
+                          <div class="node">Slave 1</div>
+                          <div class="node">Slave 2</div>
+                          <div class="node">Slave 3</div>
+                      </div>
+
+                      <div class="line"></div>
+                      <p style="color: #666; margin-top: 10px;" data-i18n="redis.arch.shard.p">Sharding (Bölüşüm) ile veri yükü eşit dağıtılır</p>
+                  </div>
+
+                  <h3 style="margin-top: 30px;" data-i18n="redis.arch.strat">Veri Dağıtım Stratejileri:</h3>
+                  <table>
+                      <thead>
+                          <tr>
+                              <th data-i18n="redis.th.arch">Mimari</th>
+                              <th data-i18n="redis.th.desc">Açıklama</th>
+                              <th data-i18n="redis.th.mgmt">Yönetimi</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                          <tr>
+                              <td><strong>Master-Slave</strong></td>
+                              <td data-i18n="redis.tbl.ms.desc">1 ana, 1 veya daha fazla yedek sunucu</td>
+                              <td data-i18n="redis.tbl.ms.mgmt">Manuel veya otomatik</td>
+                          </tr>
+                          <tr>
+                              <td><strong>Replica</strong></td>
+                              <td data-i18n="redis.tbl.rep.desc">1 master, birden fazla slave</td>
+                              <td data-i18n="redis.tbl.rep.mgmt">Yüksek erişim, yüksek yazma hızı</td>
+                          </tr>
+                          <tr>
+                              <td><strong>Cluster</strong></td>
+                              <td data-i18n="redis.tbl.cl.desc">Birden fazla node, shard dağılımı</td>
+                              <td data-i18n="redis.tbl.cl.mgmt">Otomatik dağılım</td>
+                          </tr>
+                      </tbody>
+                  </table>
+              </section>
+
+              <section id="komutlar" class="section">
+                  <h2 data-i18n="redis.cmd">Temel Komutlar</h2>
+                  <div class="grid grid-2">
+                      <div class="card">
+                          <h3>SET</h3>
+                          <p data-i18n="redis.cmd.set.p">Bir anahtara string değer yazmak için kullanılır.</p>
+                          <code>SET key value</code>
+                      </div>
+                      <div class="card">
+                          <h3>GET</h3>
+                          <p data-i18n="redis.cmd.get.p">Bellekteki bir string değeri okumak için kullanılır.</p>
+                          <code>GET key</code>
+                      </div>
+                  </div>
+              </section>
+          </main>
+      </div>
+
+      <footer>
+          <p>&copy; <span class="footer-year">2026</span> <span data-i18n="footer.rights">PAK-Bilişim - Tüm hakları saklıdır.</span></p>
+      </footer>
+      <script src="../../../assets/js/nav.js?v=13"></script>
+    <script src="../../../assets/js/i18n.js?v=13"></script>
+</body>
+</html>

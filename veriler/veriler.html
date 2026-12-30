@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page.title.data">Açık Kaynak Veriler | PAK-Bilişim</title>
+    <meta name="description" content="PAK-Bilişim açık kaynak veriler kataloğu: vektör veriler, raster veriler, arazi yükseklik verileri ve liste verileri.">
+    <link rel="canonical" href="https://pakbilisim.com.tr/veriler/veriler.html">
+    <meta property="og:title" content="Açık Kaynak Veriler | PAK-Bilişim">
+    <meta property="og:description" content="PAK-Bilişim açık kaynak veriler kataloğu: vektör veriler, raster veriler, arazi yükseklik verileri ve liste verileri.">
+    <meta property="og:url" content="https://pakbilisim.com.tr/veriler/veriler.html">
+    <meta property="og:image" content="https://pakbilisim.com.tr/assets/img/AKCB.png">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="../assets/css/style.css?v=13">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/menu.css?v=13">
+    <link rel="icon" type="image/png" href="../assets/img/pak-logo-small.png">
+</head>
+<body>
+<a href="#main-content" class="skip-link" data-i18n="nav.skip">İçeriğe Geç</a>
+<nav class="main-nav" aria-label="Ana menü">
+    <div class="container">
+        <a class="nav-brand" href="../index.html"><img class="nav-logo" src="../assets/img/pak-logo-small.png" alt="PAK-Bilişim logosu">Profesyonel Açık Kaynak (PAK) - <span>Bilişim</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="../index.html" data-i18n="nav.home">Ana Sayfa</a></li>
+            <li><a href="../sistemler/sistemler.html" data-i18n="nav.systems">Sistemler</a></li>
+            <li><a href="veriler.html" aria-current="page" data-i18n="nav.data">Veriler</a></li>
+            <li><a href="../materyaller/materyaller.html" data-i18n="nav.materials">Materyaller</a></li>
+            <li><a href="../projeler/projeler.html" data-i18n="nav.projects">Projeler</a></li>
+            <li><a href="../iletisim/iletisim.html" data-i18n="nav.contact">İletişim</a></li>
+        </ul>
+        <div class="lang-toggle"><button type="button" id="langToggle" aria-label="Language"><span data-lang="tr">TR</span><span class="lang-sep">|</span><span data-lang="en">EN</span></button></div>
+    </div>
+</nav>
+
+    <header>
+        <h1 data-i18n="dataHub.title">Açık Kaynak Veriler</h1>
+        <p data-i18n="dataHub.subtitle">Aşağıdaki açık kaynak veri kategorilerinden birini seçin:</p>
+    </header>
+
+    <main id="main-content">
+        <section class="category vector">
+            <a href="vektor-veriler.html">
+                <div class="card">
+                    <i class="fas fa-draw-polygon" aria-hidden="true"></i>
+                    <h3 data-i18n="dataHub.vector.title">Açık Kaynak Vektör Veriler</h3>
+                    <p data-i18n="dataHub.vector.desc">OpenStreetMap, Natural Earth, GADM gibi açık lisanslı nokta, çizgi ve poligon veri kaynakları</p>
+                </div>
+            </a>
+        </section>
+
+        <section class="category raster">
+            <a href="raster-veriler.html">
+                <div class="card">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                    <h3 data-i18n="dataHub.raster.title">Açık Kaynak Raster Veriler</h3>
+                    <p data-i18n="dataHub.raster.desc">Landsat, Sentinel, MODIS gibi açık erişimli uydu görüntüleri ve raster veri kaynakları</p>
+                </div>
+            </a>
+        </section>
+
+        <section class="category elevation">
+            <a href="arazi-yukseklik-verileri.html">
+                <div class="card">
+                    <i class="fas fa-mountain" aria-hidden="true"></i>
+                    <h3 data-i18n="dataHub.elev.title">Açık Kaynak Arazi Yükseklik Verileri</h3>
+                    <p data-i18n="dataHub.elev.desc">SRTM, ASTER GDEM, ALOS World 3D gibi açık dijital yükseklik modelleri (DEM)</p>
+                </div>
+            </a>
+        </section>
+
+        <section class="category list">
+            <a href="liste-verileri.html">
+                <div class="card">
+                    <i class="fas fa-table-list" aria-hidden="true"></i>
+                    <h3 data-i18n="dataHub.list.title">Açık Kaynak Liste Verileri</h3>
+                    <p data-i18n="dataHub.list.desc">GeoNames, OpenStreetMap POI ve açık istatistikler gibi tablo (CSV) biçimindeki açık veri kaynakları</p>
+                </div>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; <span class="footer-year">2026</span> <span data-i18n="footer.rights">PAK-Bilişim - Tüm hakları saklıdır.</span></p>
+    </footer>
+
+    <script src="../assets/js/nav.js?v=13"></script>
+    <script src="../assets/js/i18n.js?v=13"></script>
+</body>
+</html>

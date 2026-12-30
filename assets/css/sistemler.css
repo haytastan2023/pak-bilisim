@@ -1,0 +1,2041 @@
+/* Shared stylesheet for the Sistemler area.
+   Every page has its own scope class on <body> (sys-*), so the rules from
+   the old inline <style> blocks live in one file. Pages that share the same
+   CSS are grouped into one rule with a selector list in :where(). */
+
+
+/* ===== sistemler/sistemler/dbms.html ===== */
+
+:where(body.sys-dbms) {
+              --primary-color: #2563eb;
+              --secondary-color: #1d4ed8;
+              --text-primary: #1f2937;
+              --text-secondary: #6b7280;
+              --bg-color: #f3f4f6;
+              --card-bg: #ffffff;
+          }
+:where(body.sys-dbms) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              margin: 0;
+              padding: 0;
+              background-color: var(--bg-color);
+              color: var(--text-primary);
+              line-height: 1.6;
+          }
+:where(.sys-dbms) header {
+              background-color: var(--card-bg);
+              padding: 2rem 1rem;
+              text-align: center;
+              box-shadow: 0 2px 4px rgb(0 0 0 / 0.05);
+          }
+:where(.sys-dbms) header h1 {
+              margin: 0;
+              color: var(--primary-color);
+              font-size: 2.2rem;
+          }
+:where(.sys-dbms) header p {
+              color: var(--text-secondary);
+              margin-top: 0.5rem;
+              max-width: 600px;
+              margin-left: auto;
+              margin-right: auto;
+          }
+:where(.sys-dbms) .grid-container {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 2rem;
+              padding: 2rem;
+              max-width: 1200px;
+              margin: 0 auto;
+          }
+:where(.sys-dbms) .card {
+              background-color: var(--card-bg);
+              border-radius: 12px;
+              padding: 2rem;
+              box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+              border-top: 5px solid var(--primary-color);
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+          }
+:where(.sys-dbms) .card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+          }
+:where(.sys-dbms) .db-icon {
+              font-size: 2.5rem;
+              margin-bottom: 1rem;
+              display: block;
+              color: var(--text-primary);
+          }
+:where(.sys-dbms) .card h2 {
+              font-size: 1.5rem;
+              margin-bottom: 0.5rem;
+              color: var(--text-primary);
+          }
+:where(.sys-dbms) .card .badge {
+              display: inline-block;
+              background-color: #e0f2fe;
+              color: #0369a1;
+              padding: 0.25rem 0.75rem;
+              border-radius: 9999px;
+              font-size: 0.8rem;
+              font-weight: 600;
+              margin-bottom: 1rem;
+              width: fit-content;
+          }
+:where(.sys-dbms) .card p {
+              color: var(--text-secondary);
+              margin-bottom: 1.5rem;
+              flex-grow: 1;
+          }
+:where(.sys-dbms) .features-list {
+              list-style: none;
+              padding: 0;
+              margin-bottom: 1.5rem;
+          }
+:where(.sys-dbms) .features-list li {
+              padding-left: 1.5rem;
+              position: relative;
+              color: var(--text-secondary);
+              font-size: 0.95rem;
+              margin-bottom: 0.5rem;
+          }
+:where(.sys-dbms) .features-list li::before {
+              content: "✓";
+              position: absolute;
+              left: 0;
+              color: var(--primary-color);
+              font-weight: bold;
+          }
+:where(.sys-dbms) .btn-group {
+              display: flex;
+              gap: 0.5rem;
+              margin-top: auto;
+          }
+:where(.sys-dbms) .btn-download {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              background-color: var(--primary-color);
+              color: white;
+              text-decoration: none;
+              padding: 0.75rem 1.5rem;
+              border-radius: 8px;
+              font-weight: 600;
+              transition: background-color 0.2s;
+              text-align: center;
+              flex: 1;
+              font-size: 0.9rem;
+          }
+:where(.sys-dbms) .btn-download:hover {
+              background-color: var(--secondary-color);
+          }
+:where(.sys-dbms) footer {
+              text-align: center;
+              margin-top: 3rem;
+              color: var(--text-secondary);
+              font-size: 0.9rem;
+              padding-bottom: 1rem;
+              border-top: 1px solid #e5e7eb;
+              padding-top: 1.5rem;
+          }
+:where(.sys-dbms) .pg { border-color: #336798; }
+:where(.sys-dbms) .mysql { border-color: #4479A1; }
+:where(.sys-dbms) .mongo { border-color: #47A248; }
+:where(.sys-dbms) .redis { border-color: #DC382D; }
+:where(.sys-dbms) .sqlite { border-color: #006897; }
+:where(.sys-dbms) .mariadb { border-color: #006978; }
+
+/* ===== sistemler/sistemler/dbms/mariadb.html ===== */
+
+:where(body.sys-dbms-mariadb) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              background-color: #f3f4f6; color: #1f2937; line-height: 1.6;
+              padding: 20px;
+          }
+:where(.sys-dbms-mariadb) .container { max-width: 1200px; margin: 0 auto; }
+:where(.sys-dbms-mariadb) header {
+              background-color: #ffffff; padding: 2rem 1rem;
+              text-align: center; box-shadow: 0 2px 4px rgb(0 0 0 / 0.05);
+              border-radius: 12px; margin-bottom: 2rem;
+          }
+:where(.sys-dbms-mariadb) header h1 { margin: 0; color: #006978; font-size: 2.2rem; }
+:where(.sys-dbms-mariadb) header p { color: #6b7280; margin-top: 0.5rem; max-width: 600px; margin: 0.5rem auto 0; }
+:where(.sys-dbms-mariadb) .grid-container {
+              display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 2rem; padding: 2rem; max-width: 1200px; margin: 0 auto;
+          }
+:where(.sys-dbms-mariadb) .card {
+              background-color: #ffffff; border-radius: 12px; padding: 2rem;
+              box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+              border-top: 5px solid #006978; transition: all 0.3s ease;
+          }
+:where(.sys-dbms-mariadb) .card:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1); }
+:where(.sys-dbms-mariadb) .mariadb-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; color: #006978; text-align: center; }
+:where(.sys-dbms-mariadb) .card h2 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #1f2937; text-align: center; }
+:where(.sys-dbms-mariadb) .card .badge {
+              display: inline-block; background-color: #e0f2fe; color: #0369a1;
+              padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem;
+              font-weight: 600; margin-bottom: 1rem; width: fit-content; margin: 0 auto;
+          }
+:where(.sys-dbms-mariadb) .card p { color: #6b7280; margin-bottom: 1.5rem; flex-grow: 1; text-align: center; }
+:where(.sys-dbms-mariadb) .features-list { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+:where(.sys-dbms-mariadb) .features-list li {
+              padding-left: 1.5rem; position: relative; color: #6b7280;
+              font-size: 0.95rem; margin-bottom: 0.5rem;
+          }
+:where(.sys-dbms-mariadb) .features-list li::before {
+              content: "✓"; position: absolute; left: 0;
+              color: #006978; font-weight: bold;
+          }
+:where(.sys-dbms-mariadb) .btn-group { display: flex; gap: 0.5rem; margin-top: auto; }
+:where(.sys-dbms-mariadb) .btn-download {
+              display: inline-flex; align-items: center; justify-content: center;
+              background-color: #006978; color: white; text-decoration: none;
+              padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600;
+              transition: background-color 0.2s; flex: 1; font-size: 0.9rem;
+          }
+:where(.sys-dbms-mariadb) .btn-download:hover { background-color: #004c5c; }
+:where(.sys-dbms-mariadb) footer { text-align: center; margin-top: 3rem; color: #6b7280;
+              font-size: 0.9rem; padding-bottom: 1rem; border-top: 1px solid #e5e7eb;
+              padding-top: 1.5rem; }
+@media (max-width: 768px) {
+:where(.sys-dbms-mariadb) .grid-container { grid-template-columns: 1fr; gap: 1rem; padding: 1rem; }
+:where(.sys-dbms-mariadb) .card { padding: 1.5rem; }
+}
+
+/* ===== sistemler/sistemler/dbms/mongodb.html ===== */
+
+:where(body.sys-dbms-mongodb) {
+              --primary-color: #478848;
+              --primary-dark: #3A6E3B;
+              --secondary-color: #333;
+              --text-color: #555;
+              --light-bg: #f8f9fa;
+              --white: #ffffff;
+              --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          }
+:where(body.sys-dbms-mongodb) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              line-height: 1.6;
+              color: var(--text-color);
+              background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+          }
+:where(.sys-dbms-mongodb) header {
+              background: var(--primary-color);
+              color: var(--white);
+              padding: 1rem 0;
+              text-align: center;
+              box-shadow: var(--shadow);
+          }
+:where(.sys-dbms-mongodb) header h1 {
+              font-size: 2rem;
+              margin-bottom: 0.5rem;
+          }
+:where(.sys-dbms-mongodb) header p {
+              font-size: 1rem;
+              opacity: 0.9;
+          }
+:where(.sys-dbms-mongodb) .hero {
+              background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+              color: var(--white);
+              padding: 4rem 1rem;
+              text-align: center;
+          }
+:where(.sys-dbms-mongodb) .hero h2 {
+              font-size: 2.5rem;
+              margin-bottom: 1rem;
+          }
+:where(.sys-dbms-mongodb) .hero p {
+              font-size: 1.2rem;
+              max-width: 800px;
+              margin: 0 auto 2rem;
+          }
+:where(.sys-dbms-mongodb) .hero .btn {
+              display: inline-block;
+              background: var(--white);
+              color: var(--primary-color);
+              padding: 0.8rem 2rem;
+              border-radius: 25px;
+              text-decoration: none;
+              font-weight: bold;
+              transition: transform 0.3s ease;
+          }
+:where(.sys-dbms-mongodb) .hero .btn:hover {
+              transform: translateY(-3px);
+          }
+:where(.sys-dbms-mongodb) .container {
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 2rem 1rem;
+          }
+:where(.sys-dbms-mongodb) section {
+              margin-bottom: 3rem;
+          }
+:where(.sys-dbms-mongodb) section h2 {
+              color: var(--primary-color);
+              font-size: 1.8rem;
+              margin-bottom: 1.5rem;
+              padding-bottom: 0.5rem;
+              border-bottom: 3px solid var(--primary-color);
+              display: inline-block;
+          }
+:where(.sys-dbms-mongodb) section h3 {
+              color: var(--secondary-color);
+              margin: 1.5rem 0 1rem;
+          }
+:where(.sys-dbms-mongodb) .cards-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 1.5rem;
+              margin-top: 2rem;
+          }
+:where(.sys-dbms-mongodb) .card {
+              background: var(--white);
+              border-radius: 12px;
+              padding: 1.5rem;
+              box-shadow: var(--shadow);
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+:where(.sys-dbms-mongodb) .card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+          }
+:where(.sys-dbms-mongodb) .card-icon {
+              font-size: 2.5rem;
+              margin-bottom: 1rem;
+          }
+:where(.sys-dbms-mongodb) .card h3 {
+              color: var(--primary-color);
+              margin-bottom: 1rem;
+          }
+:where(.sys-dbms-mongodb) .card p {
+              font-size: 0.95rem;
+              line-height: 1.7;
+          }
+:where(.sys-dbms-mongodb) .features-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+              gap: 1.5rem;
+              margin-top: 2rem;
+          }
+:where(.sys-dbms-mongodb) .feature {
+              background: var(--white);
+              padding: 1.5rem;
+              border-radius: 10px;
+              text-align: center;
+              box-shadow: var(--shadow);
+              transition: transform 0.3s ease;
+          }
+:where(.sys-dbms-mongodb) .feature:hover {
+              transform: scale(1.05);
+          }
+:where(.sys-dbms-mongodb) .feature-check {
+              color: var(--primary-color);
+              font-weight: bold;
+              font-size: 1.5rem;
+              margin-bottom: 0.5rem;
+          }
+:where(.sys-dbms-mongodb) .code-block {
+              background: #1e1e1e;
+              color: #d4d4d4;
+              padding: 1.5rem;
+              border-radius: 8px;
+              overflow-x: auto;
+              font-family: 'Consolas', monospace;
+              font-size: 0.9rem;
+              margin: 1rem 0;
+              box-shadow: var(--shadow);
+          }
+:where(.sys-dbms-mongodb) .code-block .keyword { color: #569cd6; }
+:where(.sys-dbms-mongodb) .code-block .string { color: #ce9178; }
+:where(.sys-dbms-mongodb) .code-block .function { color: #dcdcaa; }
+:where(.sys-dbms-mongodb) .code-block .comment { color: #6a9955; }
+:where(.sys-dbms-mongodb) .stats {
+              background: var(--primary-color);
+              color: var(--white);
+              padding: 3rem 1rem;
+              text-align: center;
+              border-radius: 12px;
+              margin: 2rem 0;
+              box-shadow: var(--shadow);
+          }
+:where(.sys-dbms-mongodb) .stats-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+              gap: 2rem;
+              max-width: 800px;
+              margin: 0 auto;
+          }
+:where(.sys-dbms-mongodb) .stat-item {
+              padding: 1rem;
+          }
+:where(.sys-dbms-mongodb) .stat-number {
+              font-size: 2.5rem;
+              font-weight: bold;
+          }
+:where(.sys-dbms-mongodb) .stat-label {
+              font-size: 1rem;
+              opacity: 0.9;
+          }
+:where(.sys-dbms-mongodb) .table-responsive {
+              overflow-x: auto;
+              margin-top: 1rem;
+          }
+:where(.sys-dbms-mongodb) table {
+              width: 100%;
+              border-collapse: collapse;
+              background: var(--white);
+              border-radius: 10px;
+              overflow: hidden;
+              box-shadow: var(--shadow);
+          }
+:where(.sys-dbms-mongodb) th,
+:where(.sys-dbms-mongodb) td {
+              padding: 1rem;
+              text-align: left;
+              border-bottom: 1px solid #eee;
+          }
+:where(.sys-dbms-mongodb) th {
+              background: var(--primary-color);
+              color: var(--white);
+              font-weight: 600;
+          }
+:where(.sys-dbms-mongodb) tr:hover {
+              background: #f8f9fa;
+          }
+:where(.sys-dbms-mongodb) .installation-steps {
+              max-width: 800px;
+              margin: 2rem auto 0;
+          }
+:where(.sys-dbms-mongodb) .step {
+              display: flex;
+              gap: 1.5rem;
+              margin-bottom: 1.5rem;
+              align-items: flex-start;
+          }
+:where(.sys-dbms-mongodb) .step-number {
+              background: var(--primary-color);
+              color: var(--white);
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: bold;
+              flex-shrink: 0;
+          }
+:where(.sys-dbms-mongodb) footer {
+              background: var(--secondary-color);
+              color: var(--white);
+              text-align: center;
+              padding: 2rem 1rem;
+              margin-top: 3rem;
+          }
+@media (max-width: 768px) {
+:where(.sys-dbms-mongodb) header h1 {
+                  font-size: 1.5rem;
+              }
+:where(.sys-dbms-mongodb) .hero h2 {
+                  font-size: 2rem;
+              }
+:where(.sys-dbms-mongodb) section h2 {
+                  font-size: 1.5rem;
+              }
+:where(.sys-dbms-mongodb) .hero {
+                  padding: 2rem 1rem;
+              }
+:where(.sys-dbms-mongodb) .hero h2 {
+                  font-size: 1.8rem;
+              }
+:where(.sys-dbms-mongodb) .hero p {
+                  font-size: 1rem;
+              }
+:where(.sys-dbms-mongodb) .cards-grid,
+:where(.sys-dbms-mongodb) .features-grid {
+                  grid-template-columns: 1fr;
+              }
+}
+@media (max-width: 480px) {
+:where(.sys-dbms-mongodb) .hero {
+                  padding: 1.5rem 0.5rem;
+              }
+:where(.sys-dbms-mongodb) .hero h2 {
+                  font-size: 1.5rem;
+              }
+:where(.sys-dbms-mongodb) .stat-number {
+                  font-size: 2rem;
+              }
+:where(.sys-dbms-mongodb) .table-responsive {
+                  font-size: 0.85rem;
+              }
+}
+
+/* ===== sistemler/sistemler/dbms/mysql.html ===== */
+
+:where(body.sys-dbms-mysql) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+              min-height: 100vh; color: #fff; line-height: 1.6;
+              padding: 20px;
+          }
+:where(.sys-dbms-mysql) .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+:where(.sys-dbms-mysql) header {
+              text-align: center; padding: 3rem 0;
+              background: rgba(255, 255, 255, 0.05);
+              border-radius: 15px; margin-bottom: 2rem;
+          }
+:where(.sys-dbms-mysql) header h1 {
+              margin: 0; color: #42b883; font-size: 2.5rem;
+              margin-bottom: 1rem;
+          }
+:where(.sys-dbms-mysql) header p { color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto; }
+:where(.sys-dbms-mysql) .card {
+              background: rgba(255, 255, 255, 0.05); border-radius: 15px;
+              padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+              border-top: 5px solid #42b883; transition: all 0.3s ease;
+              margin-bottom: 2rem;
+          }
+:where(.sys-dbms-mysql) .card:hover { transform: translateY(-5px); }
+:where(.sys-dbms-mysql) .mysql-icon {
+              width: 80px; height: 80px;
+              background: linear-gradient(135deg, #42b883 0%, #369970 100%);
+              border-radius: 50%; margin: 0 auto 1rem;
+              display: flex; align-items: center; justify-content: center;
+              font-size: 2rem; font-weight: bold;
+          }
+:where(.sys-dbms-mysql) .card h2 { color: #42b883; margin-bottom: 1.5rem; font-size: 1.8rem; text-align: center; }
+:where(.sys-dbms-mysql) .card p { color: rgba(255,255,255,0.8); line-height: 1.6; text-align: center; }
+:where(.sys-dbms-mysql) .badge {
+              display: inline-block; background: #42b883; color: #fff;
+              padding: 0.25rem 0.75rem; border-radius: 9999px;
+              font-size: 0.8rem; font-weight: 600;
+              margin-bottom: 1rem; width: fit-content; margin: 0 auto;
+          }
+:where(.sys-dbms-mysql) .btn-group { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.5rem; }
+:where(.sys-dbms-mysql) .btn-download {
+              display: inline-flex; align-items: center;
+              background-color: #42b883; color: white; text-decoration: none;
+              padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600;
+          }
+:where(.sys-dbms-mysql) .btn-download:hover { background-color: #369970; }
+:where(.sys-dbms-mysql) footer { text-align: center; margin-top: 3rem; color: rgba(255,255,255,0.5);
+              font-size: 0.9rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+@media (max-width: 768px) {
+:where(body.sys-dbms-mysql) { padding: 10px; }
+:where(.sys-dbms-mysql) .container { padding: 1rem; }
+}
+
+/* ===== sistemler/sistemler/dbms/postgresql.html ===== */
+
+:where(body.sys-dbms-postgresql) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              line-height: 1.6; color: #333;
+              background: linear-gradient(135deg, #f5f7fa 0%, #e8eff5 100%);
+              min-height: 100vh; padding: 20px;
+          }
+:where(.sys-dbms-postgresql) .container { max-width: 1200px; margin: 0 auto; }
+:where(.sys-dbms-postgresql) .page-container {
+              max-width: 1200px; margin: 0 auto;
+              background: white; border-radius: 15px;
+              box-shadow: 0 10px 40px rgba(0,0,0,0.1); overflow: hidden;
+          }
+:where(.sys-dbms-postgresql) .page-header {
+              background: linear-gradient(135deg, #336792 0%, #1e88e5 100%);
+              color: white; padding: 40px; text-align: center;
+          }
+:where(.sys-dbms-postgresql) .page-header h1 { font-size: 2.5em; margin-bottom: 10px; font-weight: 700; }
+:where(.sys-dbms-postgresql) .page-header p { font-size: 1.2em; opacity: 0.9; }
+:where(.sys-dbms-postgresql) .logo {
+              width: 80px; height: 80px; background: white;
+              border-radius: 50%; display: inline-flex;
+              align-items: center; justify-content: center;
+              margin-bottom: 20px; font-weight: bold;
+              color: #1e88e5; font-size: 1.5em;
+          }
+:where(.sys-dbms-postgresql) .section { padding: 40px; border-bottom: 1px solid #eee; }
+:where(.sys-dbms-postgresql) .section:last-child { border-bottom: none; }
+:where(.sys-dbms-postgresql) .section-title {
+              color: #336792; font-size: 1.8em; margin-bottom: 20px;
+              display: flex; align-items: center; gap: 15px;
+          }
+:where(.sys-dbms-postgresql) .section-title::before {
+              content: ''; width: 6px; height: 30px;
+              background: #1e88e5; border-radius: 3px;
+          }
+:where(.sys-dbms-postgresql) .grid {
+              display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 25px; margin-top: 20px;
+          }
+:where(.sys-dbms-postgresql) .card {
+              background: #f8fafb; border: 1px solid #e1e8ed;
+              border-radius: 10px; padding: 25px;
+              transition: transform 0.3s, box-shadow 0.3s;
+          }
+:where(.sys-dbms-postgresql) .card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 10px 30px rgba(30,136,229,0.15);
+          }
+:where(.sys-dbms-postgresql) .card-icon {
+              width: 50px; height: 50px;
+              background: linear-gradient(135deg, #336792, #1e88e5);
+              border-radius: 10px; display: flex;
+              align-items: center; justify-content: center;
+              margin-bottom: 15px; color: white;
+              font-weight: bold; font-size: 1.3em;
+          }
+:where(.sys-dbms-postgresql) .card h3 { color: #336792; margin-bottom: 10px; }
+:where(.sys-dbms-postgresql) .card ul { list-style: none; padding-left: 0; }
+:where(.sys-dbms-postgresql) .card ul li {
+              padding-left: 20px; position: relative;
+              margin-bottom: 8px; color: #555; font-size: 0.95em;
+          }
+:where(.sys-dbms-postgresql) .card ul li::before {
+              content: '✓'; color: #28a745; position: absolute;
+              left: 0; font-weight: bold;
+          }
+:where(.sys-dbms-postgresql) .code-block {
+              background: #1e1e1e; color: #d4d4d4; padding: 20px;
+              border-radius: 8px; font-family: 'Consolas', monospace;
+              font-size: 0.9em; margin-top: 15px; overflow-x: auto;
+          }
+:where(.sys-dbms-postgresql) footer {
+              background: #263238; color: #aeb4b9; text-align: center;
+              padding: 30px; margin-top: 30px;
+          }
+:where(.sys-dbms-postgresql) footer a { color: #82c955; text-decoration: none; }
+:where(.sys-dbms-postgresql) .badge {
+              display: inline-block; background: #82c955; color: #263238;
+              padding: 4px 12px; border-radius: 20px; font-size: 0.8em;
+              font-weight: 600; margin-bottom: 10px;
+          }
+@media (max-width: 768px) {
+:where(body.sys-dbms-postgresql) { padding: 10px; }
+:where(.sys-dbms-postgresql) .page-header h1 { font-size: 1.8em; }
+:where(.sys-dbms-postgresql) .section { padding: 25px; }
+}
+
+/* ===== sistemler/sistemler/dbms/redis.html ===== */
+
+:where(body.sys-dbms-redis) {
+              --primary-color: #db4437;
+              --secondary-color: #214283;
+              --dark-color: #333;
+              --light-color: #f5f5f5;
+              --text-color: #444;
+              --border-radius: 8px;
+          }
+:where(body.sys-dbms-redis) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              line-height: 1.6;
+              color: var(--text-color);
+              background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+              min-height: 100vh;
+              padding: 20px;
+          }
+:where(.sys-dbms-redis) .container {
+              max-width: 1200px;
+              margin: 0 auto;
+              background: white;
+              border-radius: var(--border-radius);
+              overflow: hidden;
+              box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+          }
+:where(.sys-dbms-redis) header {
+              background: linear-gradient(135deg, var(--primary-color) 0%, #c93628 100%);
+              color: white;
+              padding: 40px 20px;
+              text-align: center;
+          }
+:where(.sys-dbms-redis) header h1 {
+              font-size: 2.5rem;
+              margin-bottom: 10px;
+              font-weight: 700;
+          }
+:where(.sys-dbms-redis) header p {
+              font-size: 1.1rem;
+              opacity: 0.9;
+          }
+:where(.sys-dbms-redis) .redis-nav {
+              background: var(--dark-color);
+              padding: 15px 20px;
+              display: flex;
+              justify-content: center;
+              flex-wrap: wrap;
+              gap: 15px;
+          }
+:where(.sys-dbms-redis) .redis-nav a {
+              color: white;
+              text-decoration: none;
+              padding: 8px 16px;
+              border-radius: var(--border-radius);
+              transition: all 0.3s ease;
+              font-size: 0.9rem;
+          }
+:where(.sys-dbms-redis) .redis-nav a:hover {
+              background: rgba(255, 255, 255, 0.1);
+              transform: translateY(-2px);
+          }
+:where(.sys-dbms-redis) main {
+              padding: 40px 20px;
+          }
+:where(.sys-dbms-redis) .section {
+              margin-bottom: 40px;
+              padding-bottom: 30px;
+              border-bottom: 1px solid #eee;
+          }
+:where(.sys-dbms-redis) .section:last-child {
+              border-bottom: none;
+              padding-bottom: 0;
+          }
+:where(.sys-dbms-redis) .section h2 {
+              color: var(--secondary-color);
+              font-size: 1.8rem;
+              margin-bottom: 15px;
+              display: flex;
+              align-items: center;
+              gap: 10px;
+          }
+:where(.sys-dbms-redis) .section h2::before {
+              content: '⚡';
+              font-size: 1.2rem;
+          }
+:where(.sys-dbms-redis) .grid {
+              display: grid;
+              gap: 20px;
+              margin-top: 15px;
+          }
+:where(.sys-dbms-redis) .grid-2 {
+              grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+          }
+:where(.sys-dbms-redis) .grid-3 {
+              grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+          }
+:where(.sys-dbms-redis) .card {
+              background: var(--light-color);
+              border-radius: var(--border-radius);
+              padding: 20px;
+              border-left: 4px solid var(--primary-color);
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+:where(.sys-dbms-redis) .card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          }
+:where(.sys-dbms-redis) .card h3 {
+              color: var(--secondary-color);
+              margin-bottom: 10px;
+              font-size: 1.2rem;
+          }
+:where(.sys-dbms-redis) .feature-list {
+              list-style: none;
+          }
+:where(.sys-dbms-redis) .feature-list li {
+              padding: 8px 0;
+              display: flex;
+              align-items: center;
+              gap: 10px;
+          }
+:where(.sys-dbms-redis) .feature-list li::before {
+              content: '✓';
+              color: var(--primary-color);
+              font-weight: bold;
+          }
+:where(.sys-dbms-redis) .architecture-diagram {
+              background: #f8f9fa;
+              border: 2px dashed var(--primary-color);
+              border-radius: var(--border-radius);
+              padding: 30px;
+              text-align: center;
+              margin: 20px 0;
+          }
+:where(.sys-dbms-redis) .architecture-diagram h3 {
+              color: var(--secondary-color);
+              margin-bottom: 20px;
+          }
+:where(.sys-dbms-redis) .node-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+              gap: 15px;
+              justify-items: center;
+              align-items: center;
+              margin: 30px 0;
+          }
+:where(.sys-dbms-redis) .node {
+              width: 100px;
+              height: 100px;
+              background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+              font-weight: bold;
+              font-size: 1.1rem;
+              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+          }
+:where(.sys-dbms-redis) .line {
+              width: 80%;
+              height: 3px;
+              background: #ddd;
+              margin: 0 auto;
+          }
+:where(.sys-dbms-redis) table {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 20px 0;
+              box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+              border-radius: var(--border-radius);
+              overflow: hidden;
+          }
+:where(.sys-dbms-redis) table th,
+:where(.sys-dbms-redis) table td {
+              padding: 12px 15px;
+              text-align: left;
+              border-bottom: 1px solid #eee;
+          }
+:where(.sys-dbms-redis) table th {
+              background: var(--primary-color);
+              color: white;
+              font-weight: 600;
+              white-space: nowrap;
+          }
+:where(.sys-dbms-redis) table tr:hover {
+              background: #f8f9fa;
+          }
+:where(.sys-dbms-redis) code {
+              background: #2d2d2d;
+              color: #f8f8f2;
+              padding: 4px 8px;
+              border-radius: 4px;
+              font-family: 'Consolas', monospace;
+              font-size: 0.9rem;
+              display: inline-block;
+          }
+:where(.sys-dbms-redis) .command-box {
+              background: #1e1e1e;
+              color: #f8f8f2;
+              padding: 20px;
+              border-radius: var(--border-radius);
+              margin: 20px 0;
+              font-family: 'Consolas', monospace;
+              font-size: 0.9rem;
+              overflow-x: auto;
+              border-left: 4px solid var(--primary-color);
+          }
+:where(.sys-dbms-redis) .command-box code {
+              background: none;
+              padding: 0;
+              display: inline;
+          }
+:where(.sys-dbms-redis) footer {
+              background: var(--dark-color);
+              color: white;
+              padding: 30px 20px;
+              text-align: center;
+              font-size: 0.9rem;
+          }
+@media (max-width: 768px) {
+:where(.sys-dbms-redis) header h1 {
+                  font-size: 1.8rem;
+              }
+:where(.sys-dbms-redis) .redis-nav a {
+                  padding: 6px 12px;
+                  font-size: 0.8rem;
+              }
+:where(.sys-dbms-redis) .section h2 {
+                  font-size: 1.4rem;
+              }
+:where(.sys-dbms-redis) table {
+                  font-size: 0.85rem;
+              }
+}
+
+/* ===== sistemler/sistemler/dbms/sqlite.html ===== */
+
+:where(body.sys-dbms-sqlite) {
+              --primary-color: #20b1e6;
+              --secondary-color: #3d5afe;
+              --bg-color: #f5f7fa;
+              --text-color: #333;
+              --card-bg: #ffffff;
+              --border-color: #e0e0e0;
+          }
+:where(body.sys-dbms-sqlite) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              background-color: var(--bg-color);
+              color: var(--text-color);
+              line-height: 1.6;
+              padding: 20px;
+          }
+:where(.sys-dbms-sqlite) .container {
+              max-width: 1200px;
+              margin: 0 auto;
+          }
+:where(.sys-dbms-sqlite) header {
+              background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+              color: white;
+              padding: 30px 20px;
+              border-radius: 12px;
+              margin-bottom: 25px;
+              text-align: center;
+          }
+:where(.sys-dbms-sqlite) header h1 {
+              font-size: 2.5rem;
+              margin-bottom: 10px;
+          }
+:where(.sys-dbms-sqlite) header p {
+              font-size: 1.1rem;
+              opacity: 0.9;
+          }
+:where(.sys-dbms-sqlite) .content-grid {
+              display: grid;
+              grid-template-columns: 1fr;
+              gap: 25px;
+          }
+@media (min-width: 768px) {
+:where(.sys-dbms-sqlite) .content-grid {
+                  grid-template-columns: 1fr 1fr;
+              }
+}
+:where(.sys-dbms-sqlite) .card {
+              background: var(--card-bg);
+              border-radius: 12px;
+              padding: 25px;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+:where(.sys-dbms-sqlite) .card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+          }
+:where(.sys-dbms-sqlite) .card h2 {
+              color: var(--primary-color);
+              margin-bottom: 15px;
+              font-size: 1.5rem;
+              border-bottom: 2px solid var(--primary-color);
+              padding-bottom: 10px;
+          }
+:where(.sys-dbms-sqlite) .card ul {
+              list-style: none;
+              padding-left: 0;
+          }
+:where(.sys-dbms-sqlite) .card ul li {
+              padding: 10px 0;
+              padding-left: 30px;
+              position: relative;
+          }
+:where(.sys-dbms-sqlite) .card ul li::before {
+              content: "✓";
+              position: absolute;
+              left: 0;
+              color: var(--primary-color);
+              font-weight: bold;
+          }
+:where(.sys-dbms-sqlite) .code-block {
+              background: #1e1e1e;
+              color: #d4d4d4;
+              padding: 15px;
+              border-radius: 8px;
+              margin: 15px 0;
+              font-family: 'Consolas', 'Monaco', monospace;
+              font-size: 0.9rem;
+              overflow-x: auto;
+          }
+:where(.sys-dbms-sqlite) .query {
+              color: #6a9955;
+          }
+:where(.sys-dbms-sqlite) .keyword {
+              color: #569cd6;
+          }
+:where(.sys-dbms-sqlite) .string {
+              color: #ce9178;
+          }
+:where(.sys-dbms-sqlite) .section-header {
+              display: flex;
+              align-items: center;
+              gap: 15px;
+              margin: 30px 0 20px;
+              flex-wrap: wrap;
+          }
+:where(.sys-dbms-sqlite) .section-header h2 {
+              color: var(--secondary-color);
+              font-size: 1.8rem;
+              min-width: 200px;
+          }
+:where(.sys-dbms-sqlite) .section-header::before {
+              content: "";
+              flex: 1;
+              min-height: 40px;
+          }
+:where(.sys-dbms-sqlite) .section-header::after {
+              content: "";
+              flex: 1;
+              min-height: 2px;
+              background: var(--primary-color);
+          }
+:where(.sys-dbms-sqlite) footer {
+              background: var(--secondary-color);
+              color: white;
+              text-align: center;
+              padding: 25px;
+              margin-top: 40px;
+              border-radius: 12px;
+          }
+:where(.sys-dbms-sqlite) footer a {
+              color: var(--primary-color);
+              text-decoration: none;
+          }
+:where(.sys-dbms-sqlite) footer a:hover {
+              text-decoration: underline;
+          }
+:where(.sys-dbms-sqlite) .badge {
+              display: inline-block;
+              background: var(--primary-color);
+              color: white;
+              padding: 5px 12px;
+              border-radius: 20px;
+              font-size: 0.85rem;
+              margin-bottom: 10px;
+          }
+
+/* ===== sistemler/sistemler/display.html, sistemler/sistemler/software.html ===== */
+
+:where(body.sys-display, body.sys-software) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+              min-height: 100vh; padding: 20px; color: #1f2937;
+          }
+:where(.sys-display, .sys-software) .container { max-width: 1200px; margin: 0 auto; }
+:where(.sys-display, .sys-software) header { text-align: center; padding: 30px 0; color: #fff; }
+:where(.sys-display, .sys-software) header h1 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+:where(.sys-display, .sys-software) header p { font-size: 1.1rem; opacity: 0.9; }
+:where(.sys-display, .sys-software) .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 25px; margin-top: 20px; }
+:where(.sys-display, .sys-software) .card {
+              background: #fff; border-radius: 15px; padding: 25px;
+              box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; flex-direction: column;
+          }
+:where(.sys-display, .sys-software) .card-icon { font-size: 2.2rem; margin-bottom: 10px; }
+:where(.sys-display, .sys-software) .card h2 { color: #1a237e; font-size: 1.4rem; margin-bottom: 10px; }
+:where(.sys-display, .sys-software) .card p { color: #555; line-height: 1.6; flex-grow: 1; margin-bottom: 18px; }
+:where(.sys-display, .sys-software) .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+:where(.sys-display, .sys-software) .btn {
+              display: inline-flex; align-items: center; justify-content: center;
+              padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 0.9rem;
+              text-decoration: none; background: #2563eb; color: #fff; transition: background 0.2s ease;
+          }
+:where(.sys-display, .sys-software) .btn:hover { background: #1d4ed8; }
+:where(.sys-display, .sys-software) .btn.secondary { background: #e0e7ff; color: #1d4ed8; }
+:where(.sys-display, .sys-software) .btn.secondary:hover { background: #c7d2fe; }
+:where(.sys-display, .sys-software) footer { text-align: center; color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-top: 40px; padding: 10px 0 20px; }
+@media (max-width: 768px) {
+:where(.sys-display, .sys-software) header h1 { font-size: 1.8rem; }
+:where(.sys-display, .sys-software) .cards { grid-template-columns: 1fr; }
+}
+
+/* ===== sistemler/sistemler/gis.html ===== */
+
+:where(body.sys-gis) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+              min-height: 100vh;
+              padding: 20px;
+          }
+:where(.sys-gis) .container {
+              max-width: 1200px;
+              margin: 0 auto;
+          }
+:where(.sys-gis) header {
+              text-align: center;
+              padding: 30px 0;
+              color: white;
+          }
+:where(.sys-gis) header h1 {
+              font-size: 2.5rem;
+              text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+              margin-bottom: 10px;
+          }
+:where(.sys-gis) header p {
+              font-size: 1.1rem;
+              opacity: 0.9;
+          }
+:where(.sys-gis) footer {
+              text-align: center;
+              margin-top: 50px;
+              padding: 20px;
+              color: rgba(255, 255, 255, 0.75);
+              font-size: 0.9rem;
+          }
+:where(.sys-gis) .categories {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 25px;
+              margin-top: 20px;
+          }
+:where(.sys-gis) .category {
+              min-width: 0;
+              background: white;
+              border-radius: 15px;
+              padding: 25px;
+              box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+          }
+:where(.sys-gis) .category h2 {
+              color: #1a237e;
+              font-size: 1.5rem;
+              margin-bottom: 20px;
+              border-bottom: 3px solid #ff9800;
+              padding-bottom: 10px;
+          }
+:where(.sys-gis) .software-list {
+              display: grid;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 12px;
+          }
+:where(.sys-gis) .software-item {
+              display: flex;
+              align-items: center;
+              min-width: 0;
+              padding: 15px;
+              background: #f5f5f5;
+              border-radius: 10px;
+              text-decoration: none;
+              color: #333;
+              transition: all 0.3s ease;
+              border: 2px solid transparent;
+          }
+:where(.sys-gis) .software-item:hover {
+              background: #e3f2fd;
+              transform: translateY(-3px);
+              box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+              border-color: #2196f3;
+          }
+:where(.sys-gis) .icon {
+              font-size: 1.8rem;
+              margin-right: 12px;
+          }
+:where(.sys-gis) .name {
+              font-weight: 600;
+              font-size: 1.1rem;
+              min-width: 0;
+              overflow-wrap: normal;
+              word-break: normal;
+          }
+:where(.sys-gis) .description {
+              display: block;
+              font-size: 0.8rem;
+              color: #666;
+              margin-top: 2px;
+          }
+@media (max-width: 768px) {
+:where(.sys-gis) header h1 {
+                  font-size: 1.8rem;
+              }
+:where(.sys-gis) .categories {
+                  grid-template-columns: 1fr;
+              }
+:where(.sys-gis) .software-list {
+                  grid-template-columns: repeat(2, minmax(0, 1fr));
+              }
+:where(.sys-gis) .software-item {
+                  padding: 10px;
+              }
+:where(.sys-gis) .name {
+                  font-size: 0.95rem;
+              }
+:where(.sys-gis) .icon {
+                  font-size: 1.4rem;
+              }
+}
+
+/* ===== sistemler/sistemler/gis/cesium.html, sistemler/sistemler/gis/d3.html, sistemler/sistemler/gis/deckgl.html, sistemler/sistemler/gis/geopython.html, sistemler/sistemler/gis/geoserver.html, sistemler/sistemler/gis/leaflet.html, sistemler/sistemler/gis/mapserver.html, sistemler/sistemler/gis/openlayers.html ===== */
+
+:where(body.sys-gis-cesium, body.sys-gis-d3, body.sys-gis-deckgl, body.sys-gis-geopython, body.sys-gis-geoserver, body.sys-gis-leaflet, body.sys-gis-mapserver, body.sys-gis-openlayers) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+              color: #fff; line-height: 1.6; padding: 20px;
+          }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .container { max-width: 1200px; margin: 0 auto; }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) header {
+              text-align: center; padding: 40px 0;
+              border-bottom: 2px solid #4a90d9; margin-bottom: 30px;
+          }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) h1 { font-size: 3rem; margin-bottom: 10px; }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .subtitle { font-size: 1.2rem; color: rgba(255,255,255,0.9); }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .features {
+              display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 20px; margin-bottom: 30px;
+          }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .feature-card {
+              background: rgba(255, 255, 255, 0.1); padding: 30px;
+              border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .feature-card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+          }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .feature-card h3 { color: #4a90d9; margin-bottom: 15px; font-size: 1.4rem; }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .feature-card p { color: rgba(255,255,255,0.8); }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .cta-section {
+              background: rgba(74, 144, 217, 0.2); padding: 40px;
+              border-radius: 15px; text-align: center; margin-top: 30px;
+              border: 2px solid #4a90d9;
+          }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .cta-actions { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .btn-download {
+              display: inline-block; background: linear-gradient(135deg, #4a90d9, #357abd);
+              color: #fff; padding: 18px 50px; font-size: 1.5rem; font-weight: bold;
+              text-decoration: none; border-radius: 50px; border: none;
+              cursor: pointer; box-shadow: 0 5px 20px rgba(74, 144, 217, 0.4);
+              transition: all 0.3s ease;
+          }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .btn-download:hover {
+              transform: translateY(-3px);
+              box-shadow: 0 10px 30px rgba(74, 144, 217, 0.6);
+          }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .btn-download.secondary {
+              background: transparent; border: 2px solid #4a90d9; box-shadow: none;
+          }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) footer { text-align: center; margin-top: 50px; padding: 20px;
+              color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+@media (max-width: 768px) {
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) h1 { font-size: 2rem; }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .features { grid-template-columns: 1fr; }
+:where(.sys-gis-cesium, .sys-gis-d3, .sys-gis-deckgl, .sys-gis-geopython, .sys-gis-geoserver, .sys-gis-leaflet, .sys-gis-mapserver, .sys-gis-openlayers) .btn-download { padding: 15px 35px; font-size: 1.2rem; }
+}
+
+/* ===== sistemler/sistemler/gis/grass.html ===== */
+
+:where(body.sys-gis-grass) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              background: linear-gradient(135deg, #1a4d2e 0%, #1e8449 100%);
+              min-height: 100vh;
+              color: #333;
+              line-height: 1.6;
+          }
+:where(.sys-gis-grass) .container {
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 20px;
+          }
+:where(.sys-gis-grass) .header {
+              background: rgba(255, 255, 255, 0.95);
+              padding: 40px 30px;
+              border-radius: 15px;
+              box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+              text-align: center;
+              margin-bottom: 30px;
+          }
+:where(.sys-gis-grass) .header h1 {
+              color: #1a4d2e;
+              font-size: 2.5em;
+              margin-bottom: 15px;
+          }
+:where(.sys-gis-grass) .header p {
+              color: #666;
+              font-size: 1.2em;
+              max-width: 700px;
+              margin: 0 auto;
+          }
+:where(.sys-gis-grass) .content {
+              background: rgba(255, 255, 255, 0.95);
+              border-radius: 15px;
+              padding: 35px;
+              box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+              margin-bottom: 30px;
+          }
+:where(.sys-gis-grass) .section {
+              margin-bottom: 30px;
+          }
+:where(.sys-gis-grass) .section h2 {
+              color: #1e8449;
+              font-size: 1.6em;
+              margin-bottom: 15px;
+              border-bottom: 3px solid #1a4d2e;
+              padding-bottom: 8px;
+          }
+:where(.sys-gis-grass) .section p {
+              color: #555;
+              margin-bottom: 15px;
+              text-align: justify;
+          }
+:where(.sys-gis-grass) .section ul {
+              list-style: none;
+              padding: 0;
+          }
+:where(.sys-gis-grass) .section li {
+              padding: 10px 0 10px 25px;
+              position: relative;
+              color: #555;
+              margin-bottom: 8px;
+          }
+:where(.sys-gis-grass) .section li::before {
+              content: "✓";
+              position: absolute;
+              left: 0;
+              color: #1e8449;
+              font-weight: bold;
+          }
+:where(.sys-gis-grass) .info-box {
+              background: #e8f5e9;
+              border-left: 4px solid #1e8449;
+              padding: 20px;
+              margin: 20px 0;
+              border-radius: 8px;
+          }
+:where(.sys-gis-grass) .info-box h3 {
+              color: #1a4d2e;
+              margin-bottom: 10px;
+          }
+:where(.sys-gis-grass) .features-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+              gap: 20px;
+              margin-top: 20px;
+          }
+:where(.sys-gis-grass) .feature-card {
+              background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+              padding: 25px;
+              border-radius: 10px;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+              transition: transform 0.3s ease;
+          }
+:where(.sys-gis-grass) .feature-card:hover {
+              transform: translateY(-5px);
+          }
+:where(.sys-gis-grass) .feature-card h3 {
+              color: #1a4d2e;
+              margin-bottom: 10px;
+              font-size: 1.3em;
+          }
+:where(.sys-gis-grass) .feature-card p {
+              color: #666;
+              font-size: 0.95em;
+          }
+:where(.sys-gis-grass) .download-section {
+              background: rgba(255, 255, 255, 0.95);
+              border-radius: 15px;
+              padding: 40px;
+              box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+              text-align: center;
+              margin-top: 30px;
+          }
+:where(.sys-gis-grass) .download-section h2 {
+              color: #1a4d2e;
+              margin-bottom: 25px;
+              font-size: 1.8em;
+          }
+:where(.sys-gis-grass) .download-buttons {
+              display: flex;
+              flex-direction: column;
+              gap: 15px;
+              max-width: 400px;
+              margin: 0 auto;
+          }
+:where(.sys-gis-grass) .btn {
+              display: block;
+              width: 100%;
+              padding: 18px 30px;
+              border: none;
+              border-radius: 50px;
+              font-size: 1.1em;
+              font-weight: bold;
+              text-decoration: none;
+              color: white;
+              transition: all 0.3s ease;
+              cursor: pointer;
+              text-align: center;
+          }
+:where(.sys-gis-grass) .btn-windows {
+              background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+              box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+          }
+:where(.sys-gis-grass) .btn-windows:hover {
+              background: linear-gradient(135deg, #1976D2 0%, #1565C0 100%);
+              transform: translateY(-2px);
+              box-shadow: 0 6px 20px rgba(33, 150, 243, 0.6);
+          }
+:where(.sys-gis-grass) .btn-linux {
+              background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+              box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+          }
+:where(.sys-gis-grass) .btn-linux:hover {
+              background: linear-gradient(135deg, #F57C00 0%, #EF6C00 100%);
+              transform: translateY(-2px);
+              box-shadow: 0 6px 20px rgba(255, 152, 0, 0.6);
+          }
+:where(.sys-gis-grass) .btn::after {
+              content: " →";
+              margin-left: 8px;
+              opacity: 0.7;
+          }
+:where(.sys-gis-grass) .footer {
+              text-align: center;
+              padding: 20px;
+              color: rgba(255, 255, 255, 0.8);
+              font-size: 0.9em;
+              margin-top: 30px;
+          }
+@media (max-width: 768px) {
+:where(.sys-gis-grass) .header h1 {
+                  font-size: 2em;
+              }
+:where(.sys-gis-grass) .content {
+                  padding: 25px;
+              }
+:where(.sys-gis-grass) .section h2 {
+                  font-size: 1.4em;
+              }
+:where(.sys-gis-grass) .download-section {
+                  padding: 25px;
+              }
+}
+@media (max-width: 480px) {
+:where(.sys-gis-grass) .header h1 {
+                  font-size: 1.6em;
+              }
+:where(.sys-gis-grass) .content {
+                  padding: 20px;
+              }
+:where(.sys-gis-grass) .section h2 {
+                  font-size: 1.3em;
+              }
+:where(.sys-gis-grass) .section p {
+                  font-size: 0.9em;
+              }
+:where(.sys-gis-grass) .download-buttons {
+                  width: 100%;
+              }
+}
+
+/* ===== sistemler/sistemler/gis/gvsig.html ===== */
+
+:where(body.sys-gis-gvsig) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              line-height: 1.6;
+              color: #333;
+              background: #004A8D;
+              min-height: 100vh;
+          }
+:where(.sys-gis-gvsig) .container {
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 20px;
+          }
+:where(.sys-gis-gvsig) header {
+              text-align: center;
+              padding: 60px 20px;
+              color: white;
+              background: rgba(255, 255, 255, 0.1);
+              backdrop-filter: blur(10px);
+              border-radius: 0 0 30px 30px;
+              margin-bottom: 40px;
+          }
+:where(.sys-gis-gvsig) header h1 {
+              font-size: 2.8rem;
+              margin-bottom: 15px;
+              text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+          }
+:where(.sys-gis-gvsig) header p {
+              font-size: 1.2rem;
+              opacity: 0.9;
+              max-width: 700px;
+              margin: 0 auto;
+          }
+:where(.sys-gis-gvsig) .features {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 30px;
+              margin-bottom: 50px;
+          }
+:where(.sys-gis-gvsig) .feature-card {
+              background: white;
+              padding: 30px;
+              border-radius: 15px;
+              box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+:where(.sys-gis-gvsig) .feature-card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+          }
+:where(.sys-gis-gvsig) .feature-card h3 {
+              color: #764ba2;
+              margin-bottom: 15px;
+              font-size: 1.5rem;
+          }
+:where(.sys-gis-gvsig) .feature-card ul {
+              list-style: none;
+              padding-left: 0;
+          }
+:where(.sys-gis-gvsig) .feature-card li {
+              padding: 10px 0;
+              border-bottom: 1px solid #eee;
+              display: flex;
+              align-items: center;
+          }
+:where(.sys-gis-gvsig) .feature-card li:last-child {
+              border-bottom: none;
+          }
+:where(.sys-gis-gvsig) .feature-card li::before {
+              content: "✓";
+              color: #764ba2;
+              font-weight: bold;
+              margin-right: 10px;
+          }
+:where(.sys-gis-gvsig) .about-section {
+              background: white;
+              padding: 40px;
+              border-radius: 15px;
+              margin-bottom: 50px;
+              box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+          }
+:where(.sys-gis-gvsig) .about-section h2 {
+              color: #764ba2;
+              margin-bottom: 20px;
+              font-size: 2rem;
+          }
+:where(.sys-gis-gvsig) .about-section p {
+              margin-bottom: 15px;
+              color: #555;
+          }
+:where(.sys-gis-gvsig) .download-btn {
+              display: inline-block;
+              background: linear-gradient(45deg, #2ecc71, #27ae60);
+              color: white;
+              padding: 18px 45px;
+              text-decoration: none;
+              font-size: 1.3rem;
+              font-weight: bold;
+              border-radius: 50px;
+              box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+              transition: all 0.3s ease;
+              text-align: center;
+              width: 100%;
+              max-width: 300px;
+          }
+:where(.sys-gis-gvsig) .download-btn:hover {
+              transform: translateY(-3px);
+              box-shadow: 0 12px 30px rgba(46, 204, 113, 0.6);
+              background: linear-gradient(45deg, #27ae60, #2ecc71);
+          }
+:where(.sys-gis-gvsig) .download-btn:active {
+              transform: translateY(0);
+          }
+:where(.sys-gis-gvsig) .download-btn::after {
+              content: "↗";
+              margin-left: 10px;
+              vertical-align: middle;
+          }
+:where(.sys-gis-gvsig) footer {
+              text-align: center;
+              padding: 30px;
+              color: white;
+              opacity: 0.8;
+          }
+@media (max-width: 768px) {
+:where(.sys-gis-gvsig) header h1 {
+                  font-size: 2rem;
+              }
+:where(.sys-gis-gvsig) header p {
+                  font-size: 1rem;
+              }
+:where(.sys-gis-gvsig) .about-section {
+                  padding: 25px;
+              }
+:where(.sys-gis-gvsig) .about-section h2 {
+                  font-size: 1.5rem;
+              }
+:where(.sys-gis-gvsig) .download-btn {
+                  font-size: 1.1rem;
+                  padding: 15px 35px;
+              }
+}
+
+/* ===== sistemler/sistemler/gis/kobocollect.html, sistemler/sistemler/gis/osmand.html, sistemler/sistemler/gis/qfield.html ===== */
+
+:where(body.sys-gis-kobocollect, body.sys-gis-osmand, body.sys-gis-qfield) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+              color: #fff; line-height: 1.6; padding: 20px;
+          }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .container { max-width: 1200px; margin: 0 auto; }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) header {
+              text-align: center; padding: 40px 0;
+              border-bottom: 2px solid #4a90d9; margin-bottom: 30px;
+          }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) h1 { font-size: 3rem; margin-bottom: 10px; }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .subtitle { font-size: 1.2rem; color: rgba(255,255,255,0.9); }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .features {
+              display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 20px; margin-bottom: 30px;
+          }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .feature-card {
+              background: rgba(255, 255, 255, 0.1); padding: 30px;
+              border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .feature-card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+          }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .feature-card h3 { color: #4a90d9; margin-bottom: 15px; font-size: 1.4rem; }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .feature-card p { color: rgba(255,255,255,0.8); }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .cta-section {
+              background: rgba(74, 144, 217, 0.2); padding: 40px;
+              border-radius: 15px; text-align: center; margin-top: 30px;
+              border: 2px solid #4a90d9;
+          }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .btn-download {
+              display: inline-block; background: linear-gradient(135deg, #4a90d9, #357abd);
+              color: #fff; padding: 18px 50px; font-size: 1.5rem; font-weight: bold;
+              text-decoration: none; border-radius: 50px; border: none;
+              cursor: pointer; box-shadow: 0 5px 20px rgba(74, 144, 217, 0.4);
+              transition: all 0.3s ease;
+          }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .btn-download:hover {
+              transform: translateY(-3px);
+              box-shadow: 0 10px 30px rgba(74, 144, 217, 0.6);
+          }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) footer { text-align: center; margin-top: 50px; padding: 20px;
+              color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+@media (max-width: 768px) {
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) h1 { font-size: 2rem; }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .features { grid-template-columns: 1fr; }
+:where(.sys-gis-kobocollect, .sys-gis-osmand, .sys-gis-qfield) .btn-download { padding: 15px 35px; font-size: 1.2rem; }
+}
+
+/* ===== sistemler/sistemler/gis/mapwindow.html ===== */
+
+:where(body.sys-gis-mapwindow) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              line-height: 1.6;
+              color: #333;
+              background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+              min-height: 100vh;
+          }
+:where(.sys-gis-mapwindow) .container {
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 20px;
+          }
+:where(.sys-gis-mapwindow) header {
+              text-align: center;
+              padding: 40px 0;
+              background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+              color: white;
+              margin-bottom: 40px;
+              border-radius: 0 0 20px 20px;
+              box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+          }
+:where(.sys-gis-mapwindow) header h1 {
+              font-size: 2.5rem;
+              margin-bottom: 15px;
+              letter-spacing: 2px;
+          }
+:where(.sys-gis-mapwindow) header p {
+              font-size: 1.1rem;
+              opacity: 0.9;
+          }
+:where(.sys-gis-mapwindow) .features {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+              gap: 30px;
+              margin-bottom: 40px;
+              padding: 30px 0;
+          }
+:where(.sys-gis-mapwindow) .feature-card {
+              background: white;
+              padding: 30px;
+              border-radius: 15px;
+              box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+              text-align: center;
+              transition: transform 0.3s, box-shadow 0.3s;
+          }
+:where(.sys-gis-mapwindow) .feature-card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+          }
+:where(.sys-gis-mapwindow) .feature-icon {
+              width: 60px;
+              height: 60px;
+              margin: 0 auto 20px;
+              background: linear-gradient(135deg, #1e3c72, #2a5298);
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 1.5rem;
+              color: white;
+          }
+:where(.sys-gis-mapwindow) .feature-card h3 {
+              margin-bottom: 10px;
+              color: #1e3c72;
+          }
+:where(.sys-gis-mapwindow) .about {
+              background: white;
+              padding: 40px;
+              border-radius: 15px;
+              box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+              margin-bottom: 40px;
+          }
+:where(.sys-gis-mapwindow) .about h2 {
+              color: #1e3c72;
+              margin-bottom: 20px;
+              font-size: 1.8rem;
+          }
+:where(.sys-gis-mapwindow) .about p {
+              margin-bottom: 15px;
+              line-height: 1.8;
+          }
+:where(.sys-gis-mapwindow) .specs {
+              background: #f8f9fa;
+              padding: 40px;
+              border-radius: 15px;
+              margin-bottom: 40px;
+          }
+:where(.sys-gis-mapwindow) .specs h2 {
+              color: #1e3c72;
+              margin-bottom: 20px;
+              font-size: 1.8rem;
+          }
+:where(.sys-gis-mapwindow) .specs ul {
+              list-style: none;
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 15px;
+          }
+:where(.sys-gis-mapwindow) .specs li {
+              padding: 12px 18px;
+              background: white;
+              border-left: 3px solid #1e3c72;
+              border-radius: 8px;
+              font-size: 0.95rem;
+          }
+:where(.sys-gis-mapwindow) footer {
+              text-align: center;
+              padding: 40px 0 60px;
+              margin-top: 40px;
+              border-top: 3px solid #1e3c72;
+          }
+:where(.sys-gis-mapwindow) .download-btn {
+              display: inline-flex;
+              align-items: center;
+              gap: 12px;
+              background: linear-gradient(135deg, #1e3c72, #2a5298);
+              color: white;
+              padding: 18px 40px;
+              border-radius: 10px;
+              text-decoration: none;
+              font-size: 1.3rem;
+              font-weight: 600;
+              letter-spacing: 1px;
+              box-shadow: 0 4px 15px rgba(30, 60, 114, 0.3);
+              transition: all 0.3s ease;
+          }
+:where(.sys-gis-mapwindow) .download-btn:hover {
+              transform: translateY(-3px);
+              box-shadow: 0 8px 25px rgba(30, 60, 114, 0.4);
+              background: linear-gradient(135deg, #2a5298, #1e3c72);
+          }
+:where(.sys-gis-mapwindow) .download-btn::before {
+              content: "↓";
+              font-size: 1.5rem;
+          }
+@media (max-width: 768px) {
+:where(.sys-gis-mapwindow) header h1 {
+                  font-size: 1.8rem;
+              }
+:where(.sys-gis-mapwindow) header p {
+                  font-size: 1rem;
+              }
+:where(.sys-gis-mapwindow) .about,
+:where(.sys-gis-mapwindow) .specs {
+                  padding: 25px;
+              }
+:where(.sys-gis-mapwindow) .download-btn {
+                  font-size: 1.1rem;
+                  padding: 15px 30px;
+              }
+:where(.sys-gis-mapwindow) .features {
+                  grid-template-columns: 1fr;
+              }
+}
+
+/* ===== sistemler/sistemler/gis/qgis.html ===== */
+
+:where(body.sys-gis-qgis) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+              color: #fff;
+              line-height: 1.6;
+              padding: 20px;
+          }
+:where(.sys-gis-qgis) .container {
+              max-width: 1200px;
+              margin: 0 auto;
+          }
+:where(.sys-gis-qgis) header {
+              text-align: center;
+              padding: 40px 0;
+              border-bottom: 2px solid #4a90d9;
+              margin-bottom: 30px;
+          }
+:where(.sys-gis-qgis) h1 {
+              font-size: 3rem;
+              margin-bottom: 10px;
+          }
+:where(.sys-gis-qgis) .subtitle {
+              font-size: 1.2rem;
+              color: #b0b0d0;
+          }
+:where(.sys-gis-qgis) .features {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 20px;
+              margin-bottom: 30px;
+          }
+:where(.sys-gis-qgis) .feature-card {
+              background: rgba(255, 255, 255, 0.05);
+              padding: 30px;
+              border-radius: 10px;
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+:where(.sys-gis-qgis) .feature-card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 10px 30px rgba(74, 144, 217, 0.3);
+          }
+:where(.sys-gis-qgis) .feature-card h3 {
+              color: #4a90d9;
+              margin-bottom: 15px;
+              font-size: 1.4rem;
+          }
+:where(.sys-gis-qgis) .feature-card p {
+              color: #c0c0d0;
+          }
+:where(.sys-gis-qgis) .cta-section {
+              background: rgba(74, 144, 217, 0.2);
+              padding: 40px;
+              border-radius: 15px;
+              text-align: center;
+              margin-top: 30px;
+              border: 2px solid #4a90d9;
+          }
+:where(.sys-gis-qgis) .cta-section h2 {
+              margin-bottom: 20px;
+              color: #fff;
+          }
+:where(.sys-gis-qgis) .btn-download {
+              display: inline-block;
+              background: linear-gradient(135deg, #4a90d9, #357abd);
+              color: #fff;
+              padding: 18px 50px;
+              font-size: 1.5rem;
+              font-weight: bold;
+              text-decoration: none;
+              border-radius: 50px;
+              border: none;
+              cursor: pointer;
+              box-shadow: 0 5px 20px rgba(74, 144, 217, 0.4);
+              transition: all 0.3s ease;
+          }
+:where(.sys-gis-qgis) .btn-download:hover {
+              transform: translateY(-3px);
+              box-shadow: 0 10px 30px rgba(74, 144, 217, 0.6);
+          }
+:where(.sys-gis-qgis) .btn-download:active {
+              transform: translateY(-1px);
+          }
+:where(.sys-gis-qgis) footer {
+              text-align: center;
+              margin-top: 50px;
+              padding: 20px;
+              color: #8080a0;
+              font-size: 0.9rem;
+          }
+@media (max-width: 768px) {
+:where(.sys-gis-qgis) h1 { font-size: 2rem; }
+:where(.sys-gis-qgis) .features { grid-template-columns: 1fr; }
+:where(.sys-gis-qgis) .btn-download { padding: 15px 35px; font-size: 1.2rem; }
+}
+
+/* ===== sistemler/sistemler/gis/udig.html ===== */
+
+:where(body.sys-gis-udig) {
+              --primary-color: #2c3e50;
+              --secondary-color: #3498db;
+              --accent-color: #e74c3c;
+              --light-bg: #f8f9fa;
+              --dark-text: #2c3e50;
+              --gray-text: #6c757d;
+          }
+:where(body.sys-gis-udig) {
+              font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+              line-height: 1.6;
+              color: var(--dark-text);
+              background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+          }
+:where(.sys-gis-udig) header {
+              background: var(--primary-color);
+              color: white;
+              padding: 1rem 0;
+              box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+          }
+:where(.sys-gis-udig) .container {
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 0 2rem;
+          }
+:where(.sys-gis-udig) .udig-nav {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+          }
+:where(.sys-gis-udig) .logo {
+              font-size: 1.5rem;
+              font-weight: bold;
+          }
+:where(.sys-gis-udig) .hero {
+              background: linear-gradient(135deg, var(--secondary-color) 0%, #2980b9 100%);
+              color: white;
+              padding: 5rem 0;
+              text-align: center;
+          }
+:where(.sys-gis-udig) .hero h1 {
+              font-size: 2.5rem;
+              margin-bottom: 1rem;
+          }
+:where(.sys-gis-udig) .hero p {
+              font-size: 1.2rem;
+              max-width: 600px;
+              margin: 0 auto 2rem;
+              opacity: 0.9;
+          }
+:where(.sys-gis-udig) .features {
+              padding: 4rem 0;
+              background: white;
+          }
+:where(.sys-gis-udig) .section-title {
+              text-align: center;
+              margin-bottom: 3rem;
+          }
+:where(.sys-gis-udig) .section-title h2 {
+              font-size: 2rem;
+              color: var(--primary-color);
+              margin-bottom: 0.5rem;
+          }
+:where(.sys-gis-udig) .features-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+              gap: 2rem;
+          }
+:where(.sys-gis-udig) .feature-card {
+              background: var(--light-bg);
+              padding: 2rem;
+              border-radius: 10px;
+              text-align: center;
+              transition: transform 0.3s ease, box-shadow 0.3s ease;
+          }
+:where(.sys-gis-udig) .feature-card:hover {
+              transform: translateY(-5px);
+              box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+          }
+:where(.sys-gis-udig) .feature-icon {
+              font-size: 2.5rem;
+              margin-bottom: 1rem;
+              color: var(--secondary-color);
+          }
+:where(.sys-gis-udig) .feature-card h3 {
+              margin-bottom: 1rem;
+              color: var(--primary-color);
+          }
+:where(.sys-gis-udig) .about {
+              padding: 4rem 0;
+              background: var(--light-bg);
+          }
+:where(.sys-gis-udig) .about-content {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 3rem;
+              align-items: center;
+          }
+:where(.sys-gis-udig) .about-text h2 {
+              font-size: 1.8rem;
+              margin-bottom: 1rem;
+              color: var(--primary-color);
+          }
+:where(.sys-gis-udig) .about-text p {
+              margin-bottom: 1rem;
+              color: var(--gray-text);
+          }
+:where(.sys-gis-udig) .about-image {
+              background: var(--secondary-color);
+              height: 300px;
+              border-radius: 10px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+              font-size: 1.2rem;
+          }
+:where(.sys-gis-udig) .download {
+              padding: 5rem 0;
+              background: var(--primary-color);
+              color: white;
+              text-align: center;
+          }
+:where(.sys-gis-udig) .download h2 {
+              font-size: 2rem;
+              margin-bottom: 1rem;
+          }
+:where(.sys-gis-udig) .download p {
+              opacity: 0.9;
+              max-width: 600px;
+              margin: 0 auto 2rem;
+          }
+:where(.sys-gis-udig) .download-btn {
+              display: inline-block;
+              background: var(--accent-color);
+              color: white;
+              padding: 1.2rem 3rem;
+              border-radius: 50px;
+              text-decoration: none;
+              font-size: 1.2rem;
+              font-weight: bold;
+              transition: all 0.3s ease;
+              box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+              border: 2px solid transparent;
+          }
+:where(.sys-gis-udig) .download-btn:hover {
+              background: #c0392b;
+              transform: translateY(-2px);
+              box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+          }
+:where(.sys-gis-udig) .download-btn:active {
+              transform: translateY(0);
+          }
+:where(.sys-gis-udig) footer {
+              background: #1a252f;
+              color: white;
+              padding: 2rem 0;
+              text-align: center;
+          }
+:where(.sys-gis-udig) footer p {
+              opacity: 0.7;
+              font-size: 0.9rem;
+          }
+@media (max-width: 768px) {
+:where(.sys-gis-udig) .about-content {
+                  grid-template-columns: 1fr;
+              }
+:where(.sys-gis-udig) .hero h1 {
+                  font-size: 2rem;
+              }
+:where(.sys-gis-udig) .features-grid {
+                  grid-template-columns: 1fr;
+              }
+}
